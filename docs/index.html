@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Caught at School</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Drug, alcohol and vape incidents in Connecticut school districts, 2009-10 to 2025-26, with an interactive map and charts.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#191919);--band:light-dark(#f3f3f0,#222221);--ink:light-dark(#191919,#efefef);--mute:light-dark(#5c5c5c,#a8a8a8);--rule:light-dark(#dcdcd8,#3a3a38);
+--hi:light-dark(#f47230,#e76624);--lo:light-dark(#257de0,#338ced);--mid:light-dark(#8b8b87,#8d8d89);--shop:light-dark(#00b894,#00a888);
+--none:light-dark(#e6e6e2,#2e2e2d);
+--r0:light-dark(#e6f1fe,#14294a);--r1:light-dark(#b6d5f8,#0f4a96);--r2:light-dark(#6aabf1,#1b64be);--r3:light-dark(#257de0,#338ced);--r4:light-dark(#1757ac,#84b9f3);--r5:light-dark(#0b2f63,#cce3fd);
+--d0:light-dark(#1757ac,#519ced);--d1:light-dark(#84b9f3,#1f5597);--d2:light-dark(#efefef,#454543);--d3:light-dark(#f0a3a0,#8f3b3b);--d4:light-dark(#c62f30,#f07a78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,4.5vw,64px) max(5vw,16px)}.band>*{max-width:1180px;margin-inline:auto}.alt{background:var(--band)}
+h1{font-size:clamp(31px,4.6vw,52px);line-height:1.06;font-weight:800;letter-spacing:-.02em;margin:0 auto 14px;text-wrap:balance}
+h2{font-size:clamp(25px,3.2vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.015em;margin:0 auto 10px;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;margin:0 0 4px;font-weight:700}
+p{margin:0 0 14px;max-width:68ch}.band>p{max-width:1180px}.band>p>span{display:block;max-width:68ch}
+.brand{font-weight:700;margin-bottom:18px}.small{font-size:14px;color:var(--mute);line-height:1.45}
+a{color:inherit;text-underline-offset:3px}
+.two{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fig{display:grid;gap:22px;align-content:start}.fig div{border-top:3px solid var(--c);padding-top:10px}
+.fig b{display:block;font-size:clamp(38px,5vw,58px);line-height:1;font-weight:800;letter-spacing:-.03em}
+svg{display:block;width:100%;overflow:visible}svg text{font:13px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--mute)}svg .lab{fill:var(--ink);font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:end;margin:18px auto}
+label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+select,input[type=search]{font:16px "Schibsted Grotesk",system-ui,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--mid);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+input[type=range]{height:44px;width:100%;accent-color:var(--lo);margin:0}
+.yr{flex:1 1 260px;max-width:420px}.yr b{color:var(--ink);font-size:16px}
+.seg{display:flex;border:1px solid var(--mid);border-radius:6px;overflow:hidden}.seg button{border:0;border-radius:0}.seg button+button{border-left:1px solid var(--mid)}
+button{font:500 15px "Schibsted Grotesk",system-ui,sans-serif;min-height:44px;padding:8px 14px;background:var(--bg);color:var(--ink);border:1px solid var(--mid);border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--lo);outline-offset:2px}
+#map path{stroke:var(--bg);stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}#map path.nd{stroke:var(--mid);stroke-width:.6}#map path.dim{opacity:.18}#map .on{fill:none;stroke:var(--ink);stroke-width:3;pointer-events:none}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:12px 0 0;padding:0;list-style:none}.key i{display:inline-block;width:16px;height:12px;margin-right:6px;border-radius:2px;vertical-align:-1px}.key .dot{width:11px;height:11px;border-radius:50%}
+.panel{border-top:3px solid var(--ink);padding-top:14px}.panel .big{font-size:clamp(38px,5vw,54px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.facts{list-style:none;padding:0;margin:12px 0;font-size:15px}.facts li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule);padding:7px 0}.facts b{text-align:right}
+.bars{display:grid;gap:10px}.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center;font-size:15px}.bar .t{display:flex;align-items:center;gap:8px}.bar i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c)}.bar b{white-space:nowrap}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 11px;border-radius:6px;max-width:260px;visibility:hidden}#tip b{display:block}
+.scroll{overflow:auto;max-height:520px;border-block:1px solid var(--rule)}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}th{position:sticky;top:0;background:var(--band);padding:0}th button{border:0;background:none;width:100%;text-align:inherit;font-weight:700;font-size:14px;padding:8px 10px}
+tbody button{border:0;background:none;padding:0;min-height:28px;text-align:left;text-decoration:underline;text-underline-offset:3px}
+ul.notes{padding-left:20px}ul.notes li{margin-bottom:8px;max-width:75ch}
+@media(max-width:820px){.two,.even{grid-template-columns:minmax(0,1fr)}.fig{grid-template-columns:repeat(2,minmax(0,1fr))}.fig .wide{grid-column:1/-1}}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:13px}th,td{padding:8px 5px}th button{padding:8px 5px;font-size:13px}.seg{width:100%}.seg button{flex:1;padding:8px 6px}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="brand">Caught at School</div>
+<h1>Students in Connecticut's highest-poverty districts are now caught with drugs, alcohol or vapes three times as often</h1>
+<p><span>Nine years earlier, the gap ran the other way. This page follows incidents reported by Connecticut's public school districts, from 2009–10 to 2025–26.</span></p>
+<div class="two" style="margin-top:26px">
+<div><h3>Incidents per 100 students in grades 7–12</h3><svg id="hero" role="img" aria-label="Line chart. Highest-poverty districts rose from 1.1 to 4.1 incidents per 100 students between 2016-17 and 2025-26. Lowest-poverty districts went from 1.6 to 1.3."></svg></div>
+<div class="fig" id="figs"></div>
+</div>
+<p class="small" style="margin-top:16px"><span id="heroNote"></span></p>
+</header>
+
+<section class="band alt" id="map-section">
+<h2>Look up any district</h2>
+<p><span id="mapHint"></span></p>
+<div class="controls">
+<label style="flex:1 1 230px;max-width:340px">District<select id="pick"></select></label>
+<div class="seg" role="group" aria-label="Map shows"><button id="mRate" aria-pressed="true">Rate</button><button id="mChange" aria-pressed="false">Change since 2018–19</button></div>
+<label class="yr"><span>School year: <b id="yLab"></b></span><input type="range" id="year" min="0" max="16" step="1"></label>
+<button id="shopOnly" aria-pressed="false">Only towns with a cannabis shop</button>
+</div>
+<div class="two">
+<div><svg id="map" role="img" aria-label="Map of Connecticut school districts. Use the District list above to choose one without the map."></svg><ul class="key" id="mapKey"></ul>
+<p class="small" id="covidNote" style="margin-top:8px"></p></div>
+<div class="panel" aria-live="polite" id="panel"></div>
+</div>
+</section>
+
+<section class="band">
+<h2>Is it the cannabis shops? The evidence doesn't show that</h2>
+<p><span>Towns that have a cannabis shop today pulled away from the rest. But much of that split came before legal sales began in January 2023, and shops are mostly in larger, higher-poverty towns.</span></p>
+<div class="two even" style="margin-top:22px">
+<div><h3>Incidents per 100 students in grades 7–12</h3><svg id="shopLine" role="img" aria-label="Line chart comparing districts in towns with and without a cannabis shop."></svg></div>
+<div><h3>Extra change in shop towns after legal sales began</h3><p class="small">Compared with 2021–22. The line shows the range the data can't rule out.</p><svg id="forest" role="img" aria-label="Estimated effect with ranges."></svg>
+<p id="forestText" style="margin-top:14px"></p></div>
+</div>
+</section>
+
+<section class="band alt">
+<h2>Higher-poverty districts tend to have higher rates</h2>
+<p><span>Each dot is a district. Tap one to open it on the map.</span></p>
+<svg id="scatter" role="img" aria-label="Scatter plot of child poverty and incident rate by district."></svg>
+<ul class="key"><li><i class="dot" style="background:var(--shop)"></i>Town has a cannabis shop</li><li><i class="dot" style="background:var(--mid)"></i>No shop</li><li>Bigger dot = more students</li></ul>
+</section>
+
+<section class="band">
+<div class="two even">
+<div><h2>What students are caught with</h2><p>Vapes are the largest group the state counts separately. Marijuana got its own codes in 2021–22, so earlier numbers don't exist.</p>
+<div class="seg" role="group" aria-label="School year" id="subYears" style="margin:14px 0"></div><div class="bars" id="subs"></div><p class="small" style="margin-top:12px">State totals. An incident may be counted in more than one row. Alcohol and other drugs aren't shown separately in the state report.</p></div>
+<div><h2>Fights and theft fell. Drugs didn't.</h2><p>Change in statewide incidents from 2018–19 to 2025–26, by type.</p><svg id="types" role="img" aria-label="Bar chart of percent change by incident type."></svg></div>
+</div>
+</section>
+
+<section class="band alt">
+<h2>Districts with a steady rise, or a steady fall</h2>
+<p><span>One-year jumps are mostly noise. A district is listed only when each of the last three years was above (or below) both 2017–18 and 2018–19, and the average moved by at least 25%.</span></p>
+<div class="seg" role="group" aria-label="Show" style="max-width:320px;margin:16px auto 16px 0"><button id="tUp" aria-pressed="true">Steady rise</button><button id="tDown" aria-pressed="false">Steady fall</button></div>
+<svg id="dumb" role="img" aria-label="Dot chart comparing each district before the pandemic and now."></svg>
+<ul class="key"><li><i class="dot" style="border:2px solid var(--mid)"></i>Average of 2017–18 and 2018–19</li><li><i class="dot" style="background:var(--ink)"></i>Average of the last three years</li></ul>
+</section>
+
+<section class="band">
+<h2>Every district</h2>
+<div class="controls"><label style="flex:1 1 230px;max-width:340px">Search<input type="search" id="find" placeholder="Type a town"></label><span class="small" id="found"></span></div>
+<div class="scroll" tabindex="0"><table><thead><tr id="heads"></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<section class="band alt">
+<h2>How to read this</h2>
+<ul class="notes">
+<li><b>Caught isn't the same as using.</b> These are incidents schools recorded. A school that looks harder, or records more, will look worse. They aren't diagnoses.</li>
+<li><b>Poverty doesn't cause the incidents by itself.</b> Policing of hallways, staffing, and how schools discipline may all differ. This data can't separate them.</li>
+<li><b>Small counts stay hidden.</b> The state hides counts under 5. They're shown as "under 5" and never guessed.</li>
+<li><b>The Covid years, 2019–20 and 2020–21, aren't comparable</b> and are left out of every comparison.</li>
+<li><b>Group comparisons use the same districts every year:</b> <span id="nBal"></span> town and regional districts that have high school grades and no hidden count in the years compared.</li>
+<li><b>Most of the 2017–18 jump was e-cigarettes,</b> according to the <a href="https://edsight.ct.gov/relatedreports/Report%20on%20School%20Discipline%20SBE%20Feb%202019%20X.A.pdf">state's 2019 report</a>.</li>
+<li><b>Litchfield and Regional District 06 merged</b> into Regional District 20. Their earlier years are added together.</li>
+<li><b>Shop towns are those with a shop on the state's current list.</b> The list has no opening dates, so the test uses the start of legal sales, January 10, 2023.</li>
+</ul>
+<p class="small"><span>Sources: Connecticut State Department of Education, EdSight (<a href="https://public-edsight.ct.gov/students/suspension-rates/incidents">incidents</a>, <a href="https://public-edsight.ct.gov/students/enrollment-dashboard/enrollment-report-legacy">enrollment</a>) and its 2024–25 student discipline report; <a href="https://data.ct.gov/d/42yd-3x3d">licensed cannabis retail locations</a>; U.S. Census Bureau (<a href="https://www.census.gov/programs-surveys/saipe.html">2024 child poverty by district</a> and 2023 district boundaries). Downloaded December 2026.</span></p>
+</section>
+<div id="tip" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
