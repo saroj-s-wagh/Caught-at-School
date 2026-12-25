@@ -1,0 +1,9 @@
+check_name,result,status
+17 school years loaded,17,PASS
+"One row per district, year and type",0 duplicates,PASS
+District sums never exceed the state total,0 years over,PASS
+Visible counts cover at least 95% of the state total (Covid years left out),96.3% lowest year,PASS
+"State enrollment is realistic (450,000 to 600,000 students)",497751 to 567708,PASS
+The gap to the state total fits the hidden counts (1 to 5 each),0 years do not fit,PASS
+Every district-year with incidents has enrollment,0 missing,PASS
+Every town district has a poverty rate,0 missing,PASS

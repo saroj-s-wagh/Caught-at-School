@@ -1,0 +1,47 @@
+district,rate_before,rate_now,percent_change,trend,has_shop
+Waterbury School District,0.92,5.57,506.0,steady rise,true
+Area Cooperative Educational Services,1.46,8.19,462.0,steady rise,false
+East Hartford School District,1.28,6.55,411.0,steady rise,true
+Hartford School District,1.14,4.52,296.0,steady rise,true
+New Haven School District,0.68,2.63,283.0,steady rise,true
+Bloomfield School District,1.97,6.67,238.0,steady rise,false
+Hamden School District,0.73,2.35,222.0,steady rise,true
+Meriden School District,1.58,4.33,174.0,steady rise,true
+Capitol Region Education Council,1.16,3.07,166.0,steady rise,false
+Ansonia School District,1.73,4.55,164.0,steady rise,false
+Norwich Free Academy District,1.75,4.48,156.0,steady rise,false
+Bridgeport School District,1.09,2.77,154.0,steady rise,true
+New Britain School District,3.26,7.33,125.0,steady rise,true
+Naugatuck School District,3.31,6.83,107.0,steady rise,true
+Simsbury School District,0.65,1.25,91.0,steady rise,false
+Plainfield School District,6.89,12.29,78.0,steady rise,false
+Windsor School District,2.13,3.73,75.0,steady rise,false
+Middletown School District,1.78,3.05,72.0,steady rise,true
+Windham School District,2.22,3.65,65.0,steady rise,true
+Manchester School District,2.21,3.58,62.0,steady rise,true
+Danbury School District,3.72,5.01,34.0,steady rise,true
+Enfield School District,4.16,3.08,-26.0,steady fall,true
+Southington School District,2.53,1.73,-32.0,steady fall,false
+Branford School District,4.72,3.07,-35.0,steady fall,true
+North Branford School District,3.11,1.93,-38.0,steady fall,false
+Regional School District 15,1.84,1.14,-38.0,steady fall,false
+Regional School District 09,2.61,1.6,-39.0,steady fall,false
+Ridgefield School District,1.44,0.88,-39.0,steady fall,false
+Wallingford School District,2.09,1.27,-39.0,steady fall,false
+Westport School District,1.15,0.61,-47.0,steady fall,false
+Ellington School District,4.05,2.12,-48.0,steady fall,false
+Milford School District,3.27,1.71,-48.0,steady fall,false
+Stamford School District,2.85,1.48,-48.0,steady fall,true
+Torrington School District,5.73,2.98,-48.0,steady fall,true
+Berlin School District,2.89,1.43,-50.0,steady fall,false
+Regional School District 05,1.84,0.89,-51.0,steady fall,true
+The Gilbert School District,6.91,3.41,-51.0,steady fall,false
+Regional School District 17,2.2,1.06,-52.0,steady fall,false
+Waterford School District,2.43,1.14,-53.0,steady fall,false
+Fairfield School District,2.02,0.83,-59.0,steady fall,false
+Regional School District 08,3.46,1.13,-67.0,steady fall,false
+Tolland School District,3.75,1.2,-68.0,steady fall,true
+Darien School District,2.39,0.72,-70.0,steady fall,false
+Suffield School District,4.21,1.28,-70.0,steady fall,false
+Greenwich School District,2.37,0.57,-76.0,steady fall,false
+South Windsor School District,3.21,0.73,-77.0,steady fall,false
